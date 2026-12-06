@@ -1,5 +1,5 @@
 from app import db, app
-from models import User, Test, Question, Word, UserTestProgress, UserWord
+from data_models import User, Test, Question, Word, UserTestProgress, UserWord
 from werkzeug.security import generate_password_hash
 from auxiliaries.data_manager import DataManager, TestBuilder
 from auxiliaries.library.dictionary import VERB_DICTIONARY as VDICT

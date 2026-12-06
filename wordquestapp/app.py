@@ -1,7 +1,7 @@
 import os
 from flask import Flask, session, redirect, flash, url_for, render_template, request, jsonify
 from flask_login import LoginManager, login_required, current_user, login_user, logout_user
-from flask_sqlalchemy import SQLAlchemy
+# from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 
 from extensions import db
@@ -32,7 +32,7 @@ login_manager.login_message = 'Пожалуйста, войдите, чтобы 
 login_manager.login_view = 'auth.login'
 
 
-from models import User, Test, Question, Word, UserWord, UserTestProgress
+from data_models import User, Test, Question, Word, UserWord, UserTestProgress
 from auth import auth as auth_blueprint
 
 app.register_blueprint(auth_blueprint, url_prefix='/')

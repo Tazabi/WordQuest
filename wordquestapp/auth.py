@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, logout_user, login_required, current_user
 from extensions import db
-from models import User
+from data_models import User
 from forms import RegistrationForm, LoginForm
 from datetime import datetime
 from utils import reset_streak_if_missed
@@ -16,7 +16,7 @@ def register():
     form = RegistrationForm()
     if form.validate_on_submit():
         hashed_password = generate_password_hash(form.password.data)
-        user = User(email=form.email.data, password_hash=hashed_password)
+        user = User(email=form.email.data, password_hash=hashed_password, first_name=form.first_name.data, last_name=form.last_name.data)
         db.session.add(user)
         db.session.commit()
         flash('Вы успешно зарегистрировались! Теперь войдите.')
