@@ -1,40 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Главная{% endblock %}
+{% block title %} — Главная{% endblock %}
 {% block content %}
-
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
-
-<div class="text-center mt-5">
-    <h1>Добро пожаловать в WordQuest, {{ current_user.email }}!</h1>
-    <p class="lead">Ваш путь к английскому начинается здесь.</p>
-</div>
-<div class="row mt-5">
-    <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Испытания</h5>
-                <p class="card-text">Проходите тесты по уровням.</p>
-                <a href="{{ url_for('tests_catalog') }}" class="btn btn-primary">Перейти</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Мешок слов</h5>
-                <p class="card-text">Повторяйте выученные слова.</p>
-                <a href="{{ url_for('wordbag') }}" class="btn btn-primary">Перейти</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center">
-            <div class="card-body">
-                <h5 class="card-title">Статистика</h5>
-                <p class="card-text">Отслеживайте прогресс.</p>
-                <a href="{{ url_for('stats') }}" class="btn btn-primary">Перейти</a>
-            </div>
-        </div>
-    </div>
+<section class="hero-panel mb-4 mb-lg-5">
+  <div class="section-kicker">Твой личный маршрут</div>
+  <h1>Добро пожаловать, {{ current_user.first_name }}!</h1>
+  <p class="lead mb-4">Небольшие шаги каждый день превращают новые слова в уверенный английский.</p>
+  <a href="{{ url_for('tests_catalog') }}" class="btn btn-primary">Продолжить обучение <span aria-hidden="true">→</span></a>
+</section>
+<div class="page-heading"><div class="section-kicker">Рабочее пространство</div><h2>Выбери следующий шаг</h2></div>
+<div class="row g-3 g-lg-4">
+  <div class="col-md-4"><article class="card feature-card"><div class="card-body"><div class="feature-icon">✦</div><h3 class="card-title h4">Испытания</h3><p>Проходи тесты по уровням и открывай новые этапы обучения.</p><a href="{{ url_for('tests_catalog') }}" class="btn btn-primary">К испытаниям</a></div></article></div>
+  <div class="col-md-4"><article class="card feature-card"><div class="card-body"><div class="feature-icon">▤</div><h3 class="card-title h4">Мешок слов</h3><p>Возвращайся к изученным словам и закрепляй их в памяти.</p><a href="{{ url_for('wordbag') }}" class="btn btn-primary">Мои слова</a></div></article></div>
+  <div class="col-md-4"><article class="card feature-card"><div class="card-body"><div class="feature-icon">↗</div><h3 class="card-title h4">Статистика</h3><p>Следи за регулярностью занятий и своим прогрессом.</p><a href="{{ url_for('stats') }}" class="btn btn-primary">Мой прогресс</a></div></article></div>
 </div>
 {% endblock %}

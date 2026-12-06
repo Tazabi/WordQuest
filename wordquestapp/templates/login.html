@@ -1,21 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Авторизация{% endblock %}
+{% block title %} — Вход{% endblock %}
 {% block content %}
-    <h1>Авторизация</h1>
-    <form method="POST">
-        {{ form.hidden_tag() }}
-        <div class="mb-3">
-            {{ form.email.label }} {{ form.email(class="form-control") }}
-            {% for error in form.email.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        <div class="mb-3">
-            {{ form.password.label }} {{ form.password(class="form-control") }}
-            {% for error in form.password.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        {{ form.submit(class="btn btn-primary") }}
-    </form>
+<div class="card auth-card"><div class="section-kicker">Рады видеть снова</div><h1>Войти в WordQuest</h1><p class="mb-4">Продолжи свой путь к свободному английскому.</p>
+<form method="POST">{{ form.hidden_tag() }}
+<div class="mb-3">{{ form.email.label }}{{ form.email(class="form-control", placeholder="you@example.com", autocomplete="email") }}{% for error in form.email.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>
+<div class="mb-4">{{ form.password.label }}{{ form.password(class="form-control", placeholder="Ваш пароль", autocomplete="current-password") }}{% for error in form.password.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>
+{{ form.submit(class="btn btn-primary w-100", value="Войти") }}
+</form><p class="text-center mt-4 mb-0">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p></div>
 {% endblock %}

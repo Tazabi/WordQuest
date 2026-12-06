@@ -3,6 +3,10 @@ from flask import Flask, session, redirect, flash, url_for, render_template, req
 from flask_login import LoginManager, login_required, current_user, login_user, logout_user
 # from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
+from dotenv import load_dotenv
+from flask_migrate import Migrate
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
 from extensions import db
 import secrets
@@ -15,15 +19,20 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
 
-# Конфигурация базы данных
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'wordquest.db')
-# Для MySQL строка была бы: mysql+pymysql://user:password@localhost/wordquest
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # отключает предупреждения
-app.config['SECRET_KEY'] = secrets.token_hex(16)
+# Конфигурация: внешняя БД задаётся через DATABASE_URL.
+# Если переменная не задана, используется SQLite для локальной разработки.
+database_url = os.getenv('DATABASE_URL') or os.getenv('SQLALCHEMY_DATABASE_URI')
+if database_url and database_url.startswith('postgres://'):
+    database_url = database_url.replace('postgres://', 'postgresql://', 1)
+app.config['SQLALCHEMY_DATABASE_URI'] = database_url or ('sqlite:///' + os.path.join(basedir, 'wordquest.db'))
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'pool_pre_ping': True}
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or 'dev-only-change-this-secret-before-deploy'
 
 csrf = CSRFProtect(app)
 
 db.init_app(app)
+migrate = Migrate(app, db)
 # Инициализация Flask-Login
 login_manager = LoginManager()
 login_manager.init_app(app)

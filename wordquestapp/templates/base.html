@@ -2,62 +2,50 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WordQuest - {% block title %}{% endblock %}</title>
-    <!-- Bootstrap для быстрого стиля -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>WordQuest{% block title %}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block styles %}{% endblock %}
 </head>
-<section class="content">
 <body>
-   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{{ url_for('dashboard') }}">WordQuest</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                {% if current_user.is_authenticated %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('tests_catalog') }}">Испытания</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('wordbag') }}">Мешок слов</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('stats') }}">Статистика</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('auth.logout') }}">Выйти</a>
-                    </li>
-                {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('auth.login') }}">Войти</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('auth.register') }}">Регистрация</a>
-                    </li>
-                {% endif %}
-            </ul>
-        </div>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg navbar-dark container">
+    <a class="navbar-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">W</span><span>Word<span class="brand-accent">Quest</span></span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        {% if current_user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('tests_catalog') }}">Испытания</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('wordbag') }}">Мешок слов</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('stats') }}">Статистика</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link nav-logout" href="{{ url_for('auth.logout') }}">Выйти</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Войти</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary nav-cta" href="{{ url_for('auth.register') }}">Регистрация</a></li>
+        {% endif %}
+      </ul>
     </div>
-</nav>
-
-    <div class="container mt-4">
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-info">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        {% block content %}{% endblock %}
-    </div>
+  </nav>
+</header>
+<main class="page-shell">
+  <div class="container page-container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}{% for message in messages %}<div class="alert alert-info flash-message" role="status">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><span class="footer-brand">WordQuest</span><span>Учись каждый день. Становись сильнее.</span><span>© 2026</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
 </body>
-</section>
-<footer class="bg-dark text-white text-center py-3 mt-4">
-    <div class="container">
-        <p>&copy; 2026 WordQuest. Все права защищены.</p>
-    </div>
 </html>

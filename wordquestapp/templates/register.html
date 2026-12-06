@@ -1,41 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Регистрация{% endblock %}
+{% block title %} — Регистрация{% endblock %}
 {% block content %}
-    <h1>Регистрация</h1>
-    <form method="POST">
-        {{ form.hidden_tag() }}
-         <div class="mb-3">
-            {{ form.first_name.label }} {{ form.first_name(class="form-control") }}
-            {% for error in form.first_name.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-
-        <div class="mb-3">
-            {{ form.last_name.label }} {{ form.last_name(class="form-control") }}
-            {% for error in form.last_name.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        
-        <div class="mb-3">
-            {{ form.email.label }} {{ form.email(class="form-control") }}
-            {% for error in form.email.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        <div class="mb-3">
-            {{ form.password.label }} {{ form.password(class="form-control") }}
-            {% for error in form.password.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        <div class="mb-3">
-            {{ form.confirm_password.label }} {{ form.confirm_password(class="form-control") }}
-            {% for error in form.confirm_password.errors %}
-                <div class="text-danger">{{ error }}</div>
-            {% endfor %}
-        </div>
-        {{ form.submit(class="btn btn-primary") }}
-    </form>
+<div class="card auth-card"><div class="section-kicker">Начни сегодня</div><h1>Создать аккаунт</h1><p class="mb-4">Твой персональный маршрут изучения английского.</p>
+<form method="POST">{{ form.hidden_tag() }}
+{% for field in [form.first_name, form.last_name, form.email, form.password, form.confirm_password] %}
+<div class="mb-3">{{ field.label }}{{ field(class="form-control", autocomplete=("given-name" if field.name=="first_name" else "family-name" if field.name=="last_name" else "email" if field.name=="email" else "new-password")) }}{% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div>
+{% endfor %}
+{{ form.submit(class="btn btn-primary w-100", value="Зарегистрироваться") }}
+</form><p class="text-center mt-4 mb-0">Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a></p></div>
 {% endblock %}

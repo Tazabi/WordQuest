@@ -1,31 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Испытания{% endblock %}
+{% block title %} — Испытания{% endblock %}
 {% block content %}
-
-<link rel="stylesheet" href="{{ url_for('static', filename='css/challenges.css') }}">
-
-<h1 class="mb-4">Дорожная карта испытаний</h1>
+<div class="page-heading"><div class="section-kicker">Путь обучения</div><h1>Дорожная карта</h1><p class="lead">Проходи этапы последовательно — каждый завершённый тест приближает тебя к следующему уровню.</p></div>
 {% set current_level = namespace(value='') %}
 {% for t in tests %}
   {% if t.level != current_level.value %}
-    {% if current_level.value != '' %}</div></div>{% endif %}
+    {% if current_level.value != '' %}</div>{% endif %}
     {% set current_level.value = t.level %}
-    <h2 class="mt-4">{{ t.level }}</h2>
-    <div class="row">
+    <div class="d-flex align-items-center gap-3 mt-4 mb-3"><h2 class="mb-0">{{ t.level }}</h2><span class="badge-soft">Уровень</span></div>
+    <div class="row g-3">
   {% endif %}
-  <div class="col-md-6 col-lg-4 mb-3">
-    <div class="card {% if t.order == 1 or t.order in completed %}border-success{% else %}border-secondary opacity-50{% endif %}">
-      <div class="card-body">
-        <h5 class="card-title">{{ t.title }}</h5>
-        <p class="card-text small text-muted">{{ t.section }}</p>
-        {% if t.order == 1 or t.order in accessible %}
-          <a href="{{ url_for('take_test', test_id=t.id) }}" class="btn btn-primary">Пройти</a>
-        {% else %}
-          <button class="btn btn-secondary" disabled>Заблокирован</button>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+  <div class="col-md-6 col-lg-4"><article class="card"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-3"><span class="section-kicker mb-0">Этап {{ t.order }}</span>{% if t.order in completed %}<span class="badge-soft">Пройдено ✓</span>{% elif t.order == 1 or t.id in accessible %}<span class="badge-soft">Доступно</span>{% else %}<span class="text-muted small">Закрыто</span>{% endif %}</div>
+    <h3 class="h5 card-title">{{ t.title }}</h3><p class="small">{{ t.section }}</p>
+    {% if t.order == 1 or t.id in accessible %}<a href="{{ url_for('take_test', test_id=t.id) }}" class="btn btn-primary">Начать испытание</a>{% else %}<button class="btn btn-secondary" disabled>Пока недоступно</button>{% endif %}
+  </div></article></div>
 {% endfor %}
-{% if tests %}</div></div>{% endif %}
+{% if tests %}</div>{% else %}<div class="empty-state">Испытания пока не добавлены.</div>{% endif %}
 {% endblock %}

@@ -1,29 +1,11 @@
 {% extends "base.html" %}
+{% block title %} — Мешок слов{% endblock %}
 {% block content %}
-
-<link rel="stylesheet" href="{{ url_for('static', filename='css/wordbag.css') }}">
-
-<h1>Мешок слов</h1>
+<div class="page-heading"><div class="section-kicker">Личный словарь</div><h1>Мешок слов</h1><p class="lead">Все слова, которые ты уже встретил на своём пути.</p></div>
 {% if words %}
-  <table class="table">
-    <thead><tr><th>Слово</th><th>Перевод</th><th>Ранг</th><th>Повторено</th></tr></thead>
-    <tbody>
-      {% for w in words %}
-        <tr>
-          <td>{{ w.word }}</td>
-          <td>{{ w.translation }}</td>
-          <td>{{ w.rank }}</td>
-          <td>{{ w.last_review }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% if has_due %}
-    <a href="{{ url_for('training') }}" class="btn btn-primary">Тренироваться</a>
-  {% else %}
-    <p>Пока нет слов для повторения.</p>
-  {% endif %}
-{% else %}
-  <p>Вы ещё не изучили ни одного слова. Пройдите тесты!</p>
-{% endif %}
+  <div class="card"><div class="table-responsive"><table class="table"><thead><tr><th>Слово</th><th>Перевод</th><th>Ранг</th><th>Последнее повторение</th></tr></thead><tbody>
+  {% for w in words %}<tr><td class="fw-bold">{{ w.word }}</td><td>{{ w.translation }}</td><td><span class="badge-soft">{{ w.rank }}</span></td><td>{{ w.last_review }}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+  {% if has_due %}<div class="mt-4"><a href="{{ url_for('training') }}" class="btn btn-primary">Начать тренировку →</a></div>{% else %}<p class="mt-4">Пока нет слов для повторения. Возвращайся позже!</p>{% endif %}
+{% else %}<div class="empty-state"><div class="feature-icon mx-auto">▤</div><h2 class="h4">Здесь пока пусто</h2><p>Ты ещё не изучил ни одного слова. Пройди первое испытание, чтобы пополнить словарь.</p><a href="{{ url_for('tests_catalog') }}" class="btn btn-primary">Перейти к испытаниям</a></div>{% endif %}
 {% endblock %}
