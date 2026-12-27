@@ -218,11 +218,11 @@ def answer_question(test_id):
                 current_user.email,
                 lesson_id=test_id,
                 lesson_title=test.title,
-                new_words=new_words,
-                reviewed_words=[],
-                correct=correct,
+                new_words=len(new_words),
+                reviewed_words=0,
+                correct=progress['correct'],
                 total=len(questions),
-                duration_sec=str(len(questions) * 5) + " sec"
+                duration_sec=len(questions) * 5
             )
         db.session.commit()
         # Очищаем прогресс в сессии
@@ -304,16 +304,14 @@ def process_training():
         update_streak(current_user)
         db.session.commit()
 
-        reviewed_words = [db.session.get(UserWord.query.get(wid)).english.lower() for wid in word_ids]
-
         log_review(
             current_user.email,
             session_id='bag_of_words',
-            new_words=[],
-            reviewed_words=reviewed_words,
+            new_words=0,
+            reviewed_words=total,
             correct=score,
             total=total,
-            duration_sec=str(len(reviewed_words)*5) + " sec"
+            duration_sec=total*5
         )
         db.session.commit()
         
