@@ -68,6 +68,24 @@ VERB_DICTIONARY = (
             .build()
         )
     )
+    .add(
+        (
+            DictWord()
+            .eng('want')
+            .ru('хотеть / желать')
+            .pos(VERB)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('see')
+            .ru('видеть / понимать')
+            .pos(VERB)
+            .build()
+        )
+    )
     .build()
 )
 
@@ -126,6 +144,15 @@ ADJ_DICTIONARY = (
                 .pos(ADJ)
                 .build()
             )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('fat')
+            .ru('толстый')
+            .pos(ADJ)
+            .build()
+        )
     )
     .build()
 )
@@ -191,6 +218,51 @@ NOUN_DICTIONARY = (
             DictWord()
             .eng("the apple")
             .ru("это яблоко")
+            .pos(NOUN)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('question')
+            .ru('вопрос')
+            .pos(NOUN)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('cat')
+            .ru('кошка / кот')
+            .pos(NOUN)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('star')
+            .ru('звезда')
+            .pos(NOUN)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('ice cream')
+            .ru('мороженое')
+            .pos(NOUN)
+            .build()
+        )
+    )
+    .add(
+        (
+            DictWord()
+            .eng('mat')
+            .ru('коврик')
             .pos(NOUN)
             .build()
         )

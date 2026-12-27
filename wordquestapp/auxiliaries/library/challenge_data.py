@@ -229,6 +229,70 @@ GRAMMAR = (
             ),
             correct=2
     )
+    .add(
+        "ind_a_1",
+        (
+            Prompt()
+            .ru('Толстый кот сел на коврик')
+            .en('____ sat on ____')
+            .build()
+        ),
+        (
+            Tray()
+            .add("a fat cat / a mat")
+            .add("fat cat / mat")
+            .build()
+        ),
+        correct=1
+    )
+    .add(
+        "ind_a_2",
+        (
+            Prompt()
+            .ru('Я хочу мороженое')
+            .en('I want ___')
+            .build()
+        ),
+        (
+            Tray()
+            .add('ice cream')
+            .add('an ice cream')
+            .build()
+        ),
+        correct=2
+    )
+    .add(
+        "ind_a_3",
+        (
+            Prompt()
+            .ru('Я вижу собаку на улице')
+            .en('I see ___ outside')
+            .build()
+        ),
+        (
+            Tray()
+            .add('an dog')
+            .add('a dog')
+            .build()
+        ),
+        correct=2
+    )
+    .add(
+        "ind_a_4",
+        (
+            Prompt()
+            .ru('Это - звезда!')
+            .en('It is ___')
+            .build()
+        ),
+        (
+            Tray()
+            .add('a star')
+            .add('an star')
+            .build()
+        ),
+        correct=1
+    )
     .build()
 )
 

@@ -9,6 +9,7 @@ from auxiliaries.library.dictionary import GRAMMAR_DICT as GDICT
 from auxiliaries.library.challenge_info import TOBE1, THIS1, TOBE2
 from auxiliaries.library.challenge_data import VERB_FORMS as VFORMS
 from auxiliaries.library.challenge_data import GRAMMAR as GR
+from auxiliaries.library.challenge_info import ARTICLES_1
 
 DM = DataManager(Test, Word, Question)
 
@@ -56,6 +57,19 @@ with app.app_context():
         .batch_words(ADICT, ['strong', 'brave', 'smart', 'kind'])
         .qbatch_info(TOBE2)
         .qbatch_choice(GR, ['this3', 'this4', 'these3', 'these4'])
+    )
+
+    (
+        TestBuilder(DM, db.session)
+        .create_test("Неопределенный артикль - что это за зверь",
+                     "Elementary",
+                     "Grammar",
+                     4)
+        .batch_words(VDICT, ['see', 'want'])
+        .batch_words(NDICT, ['cat', 'star', 'mat', 'ice cream'])
+        .batch_words(ADICT, ['fat'])
+        .qbatch_info(ARTICLES_1)
+        .qbatch_choice(GR, ['ind_a_1', 'ind_a_2', 'ind_a_3', 'ind_a_4'])
     )
 
     user = User(email='cheesedestroyer3000@gmail.com', first_name="Пип", last_name="Ассистент", password_hash=generate_password_hash('ILikeMozarella'))
