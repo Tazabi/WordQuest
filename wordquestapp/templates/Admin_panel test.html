@@ -636,11 +636,13 @@ function exportCSV() {
 /* =========================================================
    8. ИНИЦИАЛИЗАЦИЯ ПАНЕЛИ
    ========================================================= */
-function initPanel() {
-  allEvents = normalize(generateMockEvents());
+async function initPanel(preloaded = null) {
+  const data = preloaded || await (await fetch('/api/admin/events', {
+    credentials: 'include'
+  })).json();
 
-  // подсказки для поля почты
-  const emails = [...new Set(allEvents.map(e => e.email))].sort();
+  allEvents = normalize(data.events);
+  const emails = data.emails ?? [...new Set(allEvents.map(e => e.email))];
   $('#email-list').innerHTML = emails.map(e => `<option value="${esc(e)}">`).join('');
 
   // чипы типов событий
@@ -745,8 +747,8 @@ function initPanel() {
   $('#btn-export').addEventListener('click', exportCSV);
 
   // выход
-  $('#btn-logout').addEventListener('click', () => {
-    sessionStorage.removeItem(AUTH_KEY);
+  $('#btn-logout').addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
     location.reload();
   });
 
@@ -756,38 +758,50 @@ function initPanel() {
 /* =========================================================
    9. АВТОРИЗАЦИЯ
    ========================================================= */
-function showApp() {
+async function showApp() {
   $('#login').hidden = true;
   $('#app').hidden = false;
-  initPanel();
+  await initPanel();
 }
 
-$('#login-form').addEventListener('submit', e => {
+$('#login-form').addEventListener('submit', async e => {
   e.preventDefault();
   const input = $('#password');
   const error = $('#login-error');
 
-  if (input.value === ADMIN_PASSWORD) {
-    sessionStorage.setItem(AUTH_KEY, '1');
+  const resp = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ password: input.value }),
+  });
+
+  if (resp.ok) {
     error.textContent = '';
-    showApp();
+    await showApp();
   } else {
     error.textContent = 'Неверный пароль';
     input.value = '';
     input.focus();
     const card = document.querySelector('.login-card');
     card.classList.remove('shake');
-    void card.offsetWidth; // перезапуск анимации
+    void card.offsetWidth;
     card.classList.add('shake');
   }
 });
 
 // восстановление сессии после перезагрузки страницы
-if (sessionStorage.getItem(AUTH_KEY) === '1') {
-  showApp();
-} else {
-  setTimeout(() => $('#password').focus(), 50);
-}
+(async () => {
+  const resp = await fetch('/api/admin/events', { credentials: 'include' });
+  if (resp.ok) {
+    const data = await resp.json();
+    $('#login').hidden = true;
+    $('#app').hidden = false;
+    await initPanel(data);
+  } else {
+    setTimeout(() => $('#password').focus(), 50);
+  }
+})();
 </script>
 </body>
 </html>

@@ -1,10 +1,12 @@
 import os
-from flask import Flask, session, redirect, flash, url_for, render_template, request, jsonify
+from flask import Flask, session, redirect, flash, url_for, render_template, request, jsonify, Blueprint
 from flask_login import LoginManager, login_required, current_user, login_user, logout_user
 # from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 from dotenv import load_dotenv
 from flask_migrate import Migrate
+from datetime import datetime, timedelta
+from data_models import Event
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
@@ -16,6 +18,7 @@ from utils import calculate_next_review, update_streak, time_ago
 import random
 
 basedir = os.path.abspath(os.path.dirname(__file__))
+os.environ['ADMIN_PASSWORD'] = 'admin123'
 
 app = Flask(__name__)
 
