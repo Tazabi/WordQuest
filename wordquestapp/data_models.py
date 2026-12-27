@@ -1,7 +1,7 @@
 from datetime import datetime
 from extensions import db
 from flask_login import UserMixin
-from sqlalchemy import Index, JSON
+from sqlalchemy import Index, JSON, Integer, BigInteger
 
 
 class User(db.Model, UserMixin):
@@ -75,17 +75,16 @@ class UserTestProgress(db.Model):
 class Event(db.Model):
     __tablename__ = 'events'
 
-    id        = db.Column(db.BigInteger, primary_key=True, autoincrement=True)
-    event_id  = db.Column(db.String(32), unique=True, nullable=False, index=True)  # 'evt_00001'
-    type      = db.Column(db.String(32), nullable=False, index=True)              # register|login|lesson|review
-    ts        = db.Column(db.DateTime(timezone=True), nullable=False, index=True)
-    email     = db.Column(db.String(255), nullable=False, index=True)             # денормализовано — удобно для фильтров
-    meta      = db.Column(JSON, nullable=False, default=dict)
-
-    __table_args__ = (
-        Index('ix_events_ts_type',  'ts', 'type'),   # под фильтр по дате + типам
-        Index('ix_events_email_ts', 'email', 'ts'),  # под фильтр по почте
+    id = db.Column(
+        BigInteger().with_variant(Integer, 'sqlite'),
+        primary_key=True,
+        autoincrement=True,
     )
+    event_id = db.Column(db.String(32), unique=True, nullable=False, index=True)
+    type     = db.Column(db.String(32), nullable=False, index=True)
+    ts       = db.Column(db.DateTime(timezone=True), nullable=False, index=True)
+    email    = db.Column(db.String(255), nullable=False, index=True)
+    meta     = db.Column(JSON, nullable=False, default=dict)
 
     def to_dict(self):
         return {

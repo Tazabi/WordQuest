@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from flask_migrate import Migrate
 from datetime import datetime, timedelta
 from data_models import Event
+from event_logger import log_lesson, log_review
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
@@ -46,8 +47,10 @@ login_manager.login_view = 'auth.login'
 
 from data_models import User, Test, Question, Word, UserWord, UserTestProgress
 from auth import auth as auth_blueprint
+from api import api as api_blueprint
 
 app.register_blueprint(auth_blueprint, url_prefix='/')
+app.register_blueprint(api_blueprint, url_prefix='/api/admin')
 
 @app.route('/')
 def hello():
@@ -211,6 +214,17 @@ def answer_question(test_id):
                 db.session.commit()  # сохранение прогресса теста и слов
                 update_streak(current_user)
                 db.session.commit()
+        log_lesson(
+                current_user.email,
+                lesson_id=test_id,
+                lesson_title=test.title,
+                new_words=new_words,
+                reviewed_words=[],
+                correct=correct,
+                total=len(questions),
+                duration_sec=str(len(questions) * 5) + " sec"
+            )
+        db.session.commit()
         # Очищаем прогресс в сессии
         session.pop('test_progress', None)
         return jsonify({'correct': correct, 'next_question': None, 'finished': True,
@@ -289,6 +303,19 @@ def process_training():
         
         update_streak(current_user)
         db.session.commit()
+
+        reviewed_words = [db.session.get(UserWord.query.get(wid)).english.lower() for wid in word_ids]
+
+        log_review(
+            current_user.email,
+            session_id='bag_of_words',
+            new_words=[],
+            reviewed_words=reviewed_words,
+            correct=score,
+            total=total,
+            duration_sec=str(len(reviewed_words)*5) + " sec"
+        )
+        db.session.commit()
         
         return jsonify({
             'finished': True,
@@ -308,6 +335,10 @@ def process_training():
                 'id': user_word.id
             }
         })
+
+@app.route('/admin')
+def admin_panel():
+    return render_template('admin_panel.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

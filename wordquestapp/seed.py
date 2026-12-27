@@ -1,5 +1,5 @@
 from app import db, app
-from data_models import User, Test, Question, Word, UserTestProgress, UserWord
+from data_models import User, Test, Question, Word, UserTestProgress, UserWord, Event
 from werkzeug.security import generate_password_hash
 from auxiliaries.data_manager import DataManager, TestBuilder
 from auxiliaries.library.dictionary import VERB_DICTIONARY as VDICT
@@ -58,7 +58,7 @@ with app.app_context():
         .qbatch_choice(GR, ['this3', 'this4', 'these3', 'these4'])
     )
 
-    user = User(email='cheesedestroyer3000@gmail.com', password_hash=generate_password_hash('ILikeMozarella'))
+    user = User(email='cheesedestroyer3000@gmail.com', first_name="Пип", last_name="Ассистент", password_hash=generate_password_hash('ILikeMozarella'))
     db.session.add(user)
     db.session.commit()
 

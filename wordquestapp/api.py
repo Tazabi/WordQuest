@@ -7,7 +7,7 @@ from data_models import Event
 
 api = Blueprint('admin_api', __name__, url_prefix='/api/admin')
 
-@api.route('/admin_events')
+@api.route('/events')
 def list_events():
     if not session.get('is_admin'):
         return jsonify({'error': 'unauthorized'}), 401
@@ -33,7 +33,7 @@ def list_events():
     })
 
 
-@api.route('/admin_login', methods=['POST'])
+@api.route('/login', methods=['POST'])
 def admin_login():
     import os
     data = request.get_json(silent=True) or {}
@@ -44,7 +44,7 @@ def admin_login():
     return jsonify({'error': 'bad password'}), 401
 
 
-@api.route('/admin_logout', methods=['POST'])
+@api.route('/logout', methods=['POST'])
 def admin_logout():
     session.pop('is_admin', None)
     return jsonify({'ok': True})
